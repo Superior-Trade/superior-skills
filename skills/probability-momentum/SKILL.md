@@ -31,6 +31,10 @@ Limit: filled-trade backtests do not prove maker queue position, maker rebates, 
 
 Enter YES when recent probability rises more than a threshold over `lookback_ticks`. Exit when `exit_after_ticks` is reached, or when momentum stalls if an exit condition is included.
 
+Before testing, pin the outcome token and compare ticks for that token only. Keep event order deterministic, remove duplicate trade IDs and retain distinct fills at the same price. Record the elapsed time covered by the tick window. A burst of five fills and five fills separated by hours have different freshness implications.
+
+Use the [tick-window check](./tick-window-check.md) to verify a strict threshold and the distinction between a signal tick and a later simulated fill.
+
 ## Nautilus strategy shape
 
 - `subscribe_trade_ticks(instrument_id)` to stream TradeTicks.
