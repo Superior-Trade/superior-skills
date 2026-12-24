@@ -1,0 +1,12 @@
+{
+  "schema": "flusso.strategy/v1",
+  "name": "Prediction market momentum check",
+  "summary": "Check a single outcome’s historical price move against a strict threshold while distinguishing repeated ticks, volume and fills.",
+  "kind": "prompt",
+  "markets": [
+    "prediction-markets"
+  ],
+  "strategyType": "event_contract",
+  "decision": "rules",
+  "prompt": "skills/probability-momentum/tick-window-check.md"
+}
